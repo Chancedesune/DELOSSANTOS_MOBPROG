@@ -1,7 +1,12 @@
-import 'package:material_ui/material_ui.dart'; 
+import 'package:material_ui/material_ui.dart';
 
-const Color fbPrimary = Color(0xFF0167f8);
-const Color fbSecondary = Color(0xFF003bb3);
-const Color fbDarkPrimary = Color(0xFF021452);
-const Color fbLightPrimary = Color(0xFF74b7fb);
-const Color fbTextColorWhite = Color(0xffe0f0fd);
+const Color fbPrimary = Color(0xFF150016);
+const Color fbSecondary = Color(0xFF29104A);
+const Color fbLightPink = Color(0xFFE3B6B1);
+const Color fbAccent = Color(0xFF845162);
+const Color fbDarkPrimary = Color(0xFF522C5D);
+const Color fbDarkest = Color(0xFF150016);
+
+const Color fbTextColorWhite = Colors.white;
+const Color fbBackground = Color(0xFFFFE3D8);
+const Color fbCardColor = Colors.white;

@@ -11,10 +11,48 @@ class NewsfeedScreen extends StatelessWidget {
         NewsfeedCard(
           userName: 'Ma. Jazmine A. Delos Santos',
           postContent: 'I love Anastasya Feodorovna Tsaritsa. #AnastasyaFeodorovnaTsaritsa4Life',
-          date: '2 hours ago',
-          numOfLikes: 10,
-          hasImage: true,
           userImage: 'assets/images/jaz.png',
+          postImage: 'assets/images/jaz.png',
+        ),
+        NewsfeedCard(
+          userName: 'Arlecchino',
+          postContent: '...',
+          userImage: 'assets/images/arle.png',
+          postImage: 'assets/images/arle.png',
+        ),
+        NewsfeedCard(
+          userName: 'Furina',
+          postContent: 'Arlecchino scares me... 😨',
+          userImage: 'assets/images/furina.jpg',
+          postImage: 'assets/images/furinascared.jpg',
+        ),
+        NewsfeedCard(
+          userName: 'Anastasya Feodorovna Tsaritsa',
+          postContent: 'I think i have a stalker.',
+        ),
+        NewsfeedCard(
+          userName: 'Danica',
+          postContent: 'I dont like Vesna',
+        ),
+        NewsfeedCard(
+          userName: 'Vesna',
+          postContent: 'Why doesnt Danica like me D:',
+        ),
+        NewsfeedCard(
+          userName: 'Arlecchino',
+          postContent: '@ House of the Hearth',
+        ),
+        NewsfeedCard(
+          userName: 'Arlecchino',
+          postContent: '@ Snezhnograd',
+        ),
+        NewsfeedCard(
+          userName: 'Arlecchino',
+          postContent: '@ Mondstadt',
+        ),
+        NewsfeedCard(
+          userName: 'Ma. Jazmine A. Delos Santos',
+          postContent: 'WHY IS ARLECCHINO EVERYWHERE?!',
         ),
       ],
     );

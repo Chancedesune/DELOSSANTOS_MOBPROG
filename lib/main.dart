@@ -2,11 +2,13 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:delossantos_mobprog/screens/home_screen.dart';
 import 'package:delossantos_mobprog/screens/newsfeed_screen.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:delossantos_mobprog/screens/notification_screen.dart';
+import 'package:delossantos_mobprog/constant.dart';
 
 void main() {
   runApp(const MainApp());
 }
-  
+
 class MainApp extends StatelessWidget {
   const MainApp({super.key});
 
@@ -19,12 +21,27 @@ class MainApp extends StatelessWidget {
       builder: (_, child) {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
-          title: "Facebook Replication",
+          title: "Lab Activity",
           initialRoute: "/home",
           routes: {
             "/newsfeed": (context) => const NewsfeedScreen(),
             "/home": (context) => const HomeScreen(),
+            "/notifications": (context) => const NotificationScreen(),
           },
+                  theme: ThemeData(
+            scaffoldBackgroundColor: fbBackground,
+            primaryColor: fbPrimary,
+            appBarTheme: const AppBarTheme(
+              backgroundColor: fbCardColor,
+              foregroundColor: fbPrimary,
+            ),
+            bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+              backgroundColor: fbCardColor,
+              selectedItemColor: fbPrimary,
+              unselectedItemColor: fbAccent,
+            ),
+            cardColor: fbCardColor,
+          ),  
         );
       },
     );

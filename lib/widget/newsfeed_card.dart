@@ -6,29 +6,39 @@ import 'package:delossantos_mobprog/widget/post_image.dart';
 import 'package:delossantos_mobprog/widget/user_avatar.dart';
 import 'package:delossantos_mobprog/widget/post_action.dart'; 
 
-class NewsfeedCard extends StatelessWidget {
+class NewsfeedCard extends StatefulWidget {
   final String userName;
   final String postContent;
-  final String date;
   final String? userImage;
-  final int? numOfLikes;
-  final bool? hasImage;
+  final String? postImage;
+
   const NewsfeedCard({
     super.key,
     required this.userName,
     required this.postContent,
-    required this.date,
-    this.numOfLikes,
-    this.hasImage,
-    this.userImage
+    this.userImage,
+    this.postImage,
   });
+
+  @override
+  State<NewsfeedCard> createState() => _NewsfeedCardState();
+}
+
+class _NewsfeedCardState extends State<NewsfeedCard> {
+  int numOfLikes = 0;
+  bool isLiked = false;
+
+  void toggleLike() {
+    setState(() {
+      isLiked = !isLiked;
+      numOfLikes += isLiked ? 1 : -1;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     final screenUtilSp = ScreenUtil().setSp(10);
     final screenUtilWidth = ScreenUtil().setWidth(10);
-    final screenUtilFontUserNameSize = ScreenUtil().setSp(15);
-    final screenUtilIconSize = ScreenUtil().setSp(15);
 
     return Card(
       margin: EdgeInsets.all(screenUtilSp),
@@ -38,27 +48,22 @@ class NewsfeedCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
-              mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                UserAvatar(
-                  imagePath: userImage,
-                ),
+                UserAvatar(imagePath: widget.userImage),
                 SizedBox(width: screenUtilWidth),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     CustomText(
-                      text: userName,
-                      fontSize: screenUtilFontUserNameSize,
+                      text: widget.userName,
+                      fontSize: ScreenUtil().setSp(15),
                       color: Colors.black,
                       fontWeight: FontWeight.bold,
                     ),
                     Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         CustomText(
-                          text: date,
+                          text: 'Just now',
                           fontSize: ScreenUtil().setSp(12),
                           color: Colors.grey,
                         ),
@@ -66,38 +71,38 @@ class NewsfeedCard extends StatelessWidget {
                         Icon(
                           Icons.public,
                           color: Colors.grey,
-                          size: screenUtilIconSize,
+                          size: ScreenUtil().setSp(15),
                         ),
                       ],
                     ),
                   ],
                 ),
-                Spacer(),
-                Icon(Icons.more_horiz),
+                const Spacer(),
+                const Icon(Icons.more_horiz),
               ],
             ),
+
             SizedBox(height: ScreenUtil().setHeight(5)),
-            
+
             CustomText(
-              text: postContent,
+              text: widget.postContent,
               fontSize: ScreenUtil().setSp(12),
               color: Colors.black,
             ),
+
             SizedBox(height: ScreenUtil().setHeight(5)),
-            hasImage == true
-            ? PostImage(
-                imagePath: 'assets/images/jaz.png',
-              )
-            : const SizedBox.shrink(),
+
+            if (widget.postImage != null)
+              PostImage(imagePath: widget.postImage!),
 
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 PostAction(
-                  icon: Icons.thumb_up,
+                  icon: isLiked ? Icons.thumb_up : Icons.thumb_up_outlined,
                   label: numOfLikes.toString(),
-                  color: fbDarkPrimary,
-                  onPressed: () {},
+                  color: isLiked ? fbPrimary : fbDarkPrimary,
+                  onPressed: toggleLike,
                 ),
                 PostAction(
                   icon: Icons.comment,
@@ -113,11 +118,10 @@ class NewsfeedCard extends StatelessWidget {
                 ),
               ],
             ),
+
             Row(
               children: [
-                UserAvatar(
-                  imagePath: userImage,
-                ),
+                UserAvatar(imagePath: widget.userImage),
                 SizedBox(width: 10.w),
                 Expanded(
                   child: Container(
@@ -137,7 +141,9 @@ class NewsfeedCard extends StatelessWidget {
                 ),
               ],
             ),
+
             SizedBox(height: ScreenUtil().setHeight(10)),
+
             CustomText(
               text: 'View all comments',
               fontSize: ScreenUtil().setSp(12),
