@@ -1,4 +1,4 @@
-import 'package:delossantos_mobprog/widget/newsfeed_card.dart';
+import 'package:delossantos_mobprog/widget/post_card.dart';
 import 'package:material_ui/material_ui.dart';
 
 class NewsfeedScreen extends StatelessWidget {
@@ -8,49 +8,49 @@ class NewsfeedScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListView(
       children: [
-        NewsfeedCard(
+        PostCard(
           userName: 'Ma. Jazmine A. Delos Santos',
           postContent: 'I love Anastasya Feodorovna Tsaritsa. #AnastasyaFeodorovnaTsaritsa4Life',
           userImage: 'assets/images/jaz.png',
           postImage: 'assets/images/jaz.png',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Arlecchino',
           postContent: '...',
           userImage: 'assets/images/arle.png',
           postImage: 'assets/images/arle.png',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Furina',
           postContent: 'Arlecchino scares me... 😨',
           userImage: 'assets/images/furina.jpg',
           postImage: 'assets/images/furinascared.jpg',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Anastasya Feodorovna Tsaritsa',
           postContent: 'I think i have a stalker.',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Danica',
           postContent: 'I dont like Vesna',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Vesna',
           postContent: 'Why doesnt Danica like me D:',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Arlecchino',
           postContent: '@ House of the Hearth',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Arlecchino',
           postContent: '@ Snezhnograd',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Arlecchino',
           postContent: '@ Mondstadt',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Ma. Jazmine A. Delos Santos',
           postContent: 'WHY IS ARLECCHINO EVERYWHERE?!',
         ),

@@ -18,3 +18,14 @@ How did you accomplish the enhancement?
 
 State the challenges and how you addressed them.
 - One challenge was organizing the different widgets and making sure they worked properly together. I addressed this by separating them into individual files and using imports to connect them.
+
+-------------------------
+
+Lab Activity 3: Discussion
+Laboratory Discussion: Discuss how you integrate the widgets into another screen. What are the challenges that you’ve encountered and how you addressed it.
+
+- For integrating the widgets into another screen, I reused the previously created widgets, PostCard and CustomInfo, in the Profile screen. This made it easier to display profile posts and personal information without having to recreate the same layouts. I only needed to change the content and image paths for each widget.
+
+- I used CustomScrollView and SliverGrid.count to arrange the images into a two-column grid. This helped make the photos section more organized and consistent with the rest of the Profile screen for the photos part.
+
+- One challenge was making the existing widgets work properly with the Profile screen. Some parameters from the previous implementation did not match the updated widget constructors. I addressed this by checking the required parameters, updating the widget calls, and making sure the correct image paths were used.

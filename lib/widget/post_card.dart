@@ -6,13 +6,13 @@ import 'package:delossantos_mobprog/widget/post_image.dart';
 import 'package:delossantos_mobprog/widget/user_avatar.dart';
 import 'package:delossantos_mobprog/widget/post_action.dart'; 
 
-class NewsfeedCard extends StatefulWidget {
+class PostCard extends StatefulWidget {
   final String userName;
   final String postContent;
   final String? userImage;
   final String? postImage;
 
-  const NewsfeedCard({
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
@@ -21,10 +21,10 @@ class NewsfeedCard extends StatefulWidget {
   });
 
   @override
-  State<NewsfeedCard> createState() => _NewsfeedCardState();
+  State<PostCard> createState() => _PostCardState();
 }
 
-class _NewsfeedCardState extends State<NewsfeedCard> {
+class _PostCardState extends State<PostCard> {
   int numOfLikes = 0;
   bool isLiked = false;
 
