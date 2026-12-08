@@ -1,6 +1,7 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:delossantos_mobprog/constant.dart';
 import 'package:delossantos_mobprog/screens/newsfeed_screen.dart';
+import 'package:delossantos_mobprog/screens/profile_screen.dart';
 import 'package:delossantos_mobprog/widget/custom_text.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:delossantos_mobprog/screens/notification_screen.dart';
@@ -44,7 +45,7 @@ class _HomeScreenState extends State<HomeScreen> {
           NewsfeedScreen(),
           NotificationScreen(),
           Center(child: Text('Friends')),
-          Center(child: Text('Profile')),
+          ProfileScreen(),
         ],
         onPageChanged: (page) {
           setState(() {

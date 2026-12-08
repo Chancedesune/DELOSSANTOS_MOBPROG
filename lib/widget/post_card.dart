@@ -5,14 +5,15 @@ import 'package:material_ui/material_ui.dart';
 import 'package:delossantos_mobprog/widget/post_image.dart';
 import 'package:delossantos_mobprog/widget/user_avatar.dart';
 import 'package:delossantos_mobprog/widget/post_action.dart'; 
+import 'package:delossantos_mobprog/screens/detail_screen.dart';
 
-class NewsfeedCard extends StatefulWidget {
+class PostCard extends StatefulWidget {
   final String userName;
   final String postContent;
   final String? userImage;
   final String? postImage;
 
-  const NewsfeedCard({
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
@@ -21,10 +22,10 @@ class NewsfeedCard extends StatefulWidget {
   });
 
   @override
-  State<NewsfeedCard> createState() => _NewsfeedCardState();
+  State<PostCard> createState() => _PostCardState();
 }
 
-class _NewsfeedCardState extends State<NewsfeedCard> {
+class _PostCardState extends State<PostCard> {
   int numOfLikes = 0;
   bool isLiked = false;
 
@@ -33,6 +34,22 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
       isLiked = !isLiked;
       numOfLikes += isLiked ? 1 : -1;
     });
+  }
+
+  void openPostDetails() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => DetailScreen(
+          userName: widget.userName,
+          postContent: widget.postContent,
+          date: 'Just now',
+          numOfLikes: numOfLikes,
+          imageUrl: widget.postImage ?? '',
+          profileImageUrl: widget.userImage ?? '',
+        ),
+      ),
+    );
   }
 
   @override
@@ -47,53 +64,62 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              children: [
-                UserAvatar(imagePath: widget.userImage),
-                SizedBox(width: screenUtilWidth),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    CustomText(
-                      text: widget.userName,
-                      fontSize: ScreenUtil().setSp(15),
-                      color: Colors.black,
-                      fontWeight: FontWeight.bold,
-                    ),
-                    Row(
-                      children: [
-                        CustomText(
-                          text: 'Just now',
-                          fontSize: ScreenUtil().setSp(12),
-                          color: Colors.grey,
-                        ),
-                        SizedBox(width: ScreenUtil().setWidth(3)),
-                        Icon(
-                          Icons.public,
-                          color: Colors.grey,
-                          size: ScreenUtil().setSp(15),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-                const Spacer(),
-                const Icon(Icons.more_horiz),
-              ],
+            InkWell(
+              onTap: openPostDetails,
+              child: Row(
+                children: [
+                  UserAvatar(imagePath: widget.userImage),
+                  SizedBox(width: screenUtilWidth),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      CustomText(
+                        text: widget.userName,
+                        fontSize: ScreenUtil().setSp(15),
+                        color: Colors.black,
+                        fontWeight: FontWeight.bold,
+                      ),
+                      Row(
+                        children: [
+                          CustomText(
+                            text: 'Just now',
+                            fontSize: ScreenUtil().setSp(12),
+                            color: Colors.grey,
+                          ),
+                          SizedBox(width: ScreenUtil().setWidth(3)),
+                          Icon(
+                            Icons.public,
+                            color: Colors.grey,
+                            size: ScreenUtil().setSp(15),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                  const Spacer(),
+                  const Icon(Icons.more_horiz),
+                ],
+              ),
             ),
 
             SizedBox(height: ScreenUtil().setHeight(5)),
 
-            CustomText(
-              text: widget.postContent,
-              fontSize: ScreenUtil().setSp(12),
-              color: Colors.black,
+            InkWell(
+              onTap: openPostDetails,
+              child: CustomText(
+                text: widget.postContent,
+                fontSize: ScreenUtil().setSp(12),
+                color: Colors.black,
+              ),
             ),
 
             SizedBox(height: ScreenUtil().setHeight(5)),
 
             if (widget.postImage != null)
-              PostImage(imagePath: widget.postImage!),
+              InkWell(
+                onTap: openPostDetails,
+                child: PostImage(imagePath: widget.postImage!),
+              ),
 
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
